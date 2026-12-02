@@ -182,50 +182,30 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 }
 
 
-/* ── Music Visualizer extension (audio.mjs) ─────────────────────────────── */
+/* ── Song controls (extension; built by canvas.mjs) ─────────────────────── */
 
-.mv-open {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 50;
-  padding: 10px 16px;
-  border: 1px solid #7a5cff;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #2a1a5e, #5a189a);
-  color: #fff;
-  font: 600 14px system-ui, sans-serif;
-  cursor: pointer;
-  box-shadow: 0 4px 18px rgba(122, 92, 255, 0.45);
-}
-.mv-open:hover { filter: brightness(1.15); }
-.mv-open[hidden], .mv-root[hidden] { display: none; }
-.mv-root {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
+.song-panel {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 5;
   display: flex;
-  flex-direction: column;
-  background: #080814;
-  color: #d4c5a0;
-  font-family: system-ui, sans-serif;
-  font-size: 14px;
-}
-.mv-canvas { flex: 1; min-height: 0; width: 100%; display: block; }
-.mv-bar {
-  display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 8px;
-  padding: 10px 14px;
-  background: #0f0f1e;
-  border-top: 1px solid #3a3a5e;
+  max-width: calc(100% - 24px);
+  padding: 6px 10px;
+  border: 1px solid #4a4a8a;
+  border-radius: 8px;
+  background: rgba(15, 15, 30, 0.88);
+  color: #d4c5a0;
+  font-size: 13px;
 }
-.mv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
-.mv-name { max-width: 24ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #b8a888; }
-.mv-seek { flex: 1; min-width: 120px; }
-.mv-time { font-variant-numeric: tabular-nums; color: #b8a888; }
-.mv-play:disabled { opacity: 0.4; cursor: default; }
-.mv-field select {
-  background: #2a2a4a; color: #d4c5a0; border: 1px solid #4a4a8a;
-  border-radius: 4px; padding: 3px 6px;
-}
+.song-name { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #b8a888; }
+.song-seek { width: 140px; min-width: 60px; }
+.song-sens { width: 70px; }
+.song-time { font-variant-numeric: tabular-nums; color: #b8a888; white-space: nowrap; }
+.song-select { background: #2a2a4a; color: #d4c5a0; border: 1px solid #4a4a8a; border-radius: 4px; padding: 3px 6px; }
+.song-panel .icon-btn:disabled { opacity: 0.4; cursor: default; }
+.song-panel [hidden] { display: none; }
+.song-panel .icon-btn { white-space: nowrap; }
